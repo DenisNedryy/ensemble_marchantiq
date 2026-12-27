@@ -14,12 +14,13 @@ export default async function Home() {
     const news = newsResponse.news || [];
     const items = itemsResponse.items || [];
 
-    const latestNews = news.length > 0 ? news[news.length - 1] : null;
+    // const latestNews = news.length > 0 ? news[news.length - 1] : null;
+    const randomNews = news.length > 0 ? news[Math.floor(Math.random() * news.length)] : null;
     const newItems = items.filter(item => item.isNew === 1);
 
     return (
         <div className="accueil">
-            <ShowCase_articles news={latestNews} />
+            <ShowCase_articles news={randomNews} />
             <ShowCase_items items={newItems} />
             <Flyers />
         </div>

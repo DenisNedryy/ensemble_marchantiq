@@ -395,14 +395,14 @@ body .header__menu__pagesMini__menu li {
         width: 100px;
         height: auto;
         top: 5px;
-        right: 5px;
+        right: -10px;
     }
 
     html body .categories__miniMenu img {
-        width: 100px !important;
-        height: auto !important;
-        max-height: 100px;
         object-fit: contain;
+        width: 126px !important;
+        height: 120px !important;
+        top: -26px;
     }
 }
 
@@ -415,7 +415,7 @@ body .header__menu__pagesMini__menu li {
 @media (hover: hover) {
     .categories__miniMenu:hover img {
         transform: scale(1.05);
-        filter: brightness(1.08);
+        filter: drop-shadow(0 0 13px #5f51be80);
     }
 }
 
@@ -431,7 +431,8 @@ body .header__menu__pagesMini__menu li {
     }
 }
 
-.header__menu__pagesMini img, .disconnectAuth{
+.header__menu__pagesMini img,
+.disconnectAuth {
     width: 50px;
     height: 50px;
     cursor: pointer;
@@ -452,10 +453,12 @@ body .header__menu__pagesMini__menu li {
     height: 45px;
     object-fit: contain;
     transition: transform 0.3s ease;
+    transform: scale(1.05);
 }
 
 .header__iconButton:hover img {
     transform: scale(1.05);
+    filter: drop-shadow(0 0 13px #be515180);
 }
 
 .header__iconButton:active img {
@@ -472,9 +475,10 @@ body .header__menu__pagesMini__menu li {
     text-decoration: none;
     color: inherit;
 }
+
 @media screen and (max-width: 1067px) {
 
-    .header__menu__pagesMini > button {
+    .header__menu__pagesMini>button {
         position: relative;
         z-index: 1001;
         pointer-events: auto;

@@ -16,7 +16,7 @@ import blason_6 from "../../assets/pictures/icon/blasons/blason_6.png";
 import blason_7 from "../../assets/pictures/icon/blasons/blason_7.png";
 import blason_8 from "../../assets/pictures/icon/blasons/blason_8.png";
 
-import etendard_button from "../../assets/pictures/photos/blason_categories_2.png";
+import etendard_button from "../../assets/pictures/photos/blason_categories.png";
 
 const categories = [
     {
