@@ -1,0 +1,27 @@
+.notFoundPage {
+    text-align: center;
+}
+
+.notFoundPage .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.notFoundPage p {
+    margin: 20px 0;
+}
+
+.notFoundPage .imgNotFound {
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+}
+
+.notFoundPage__links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}

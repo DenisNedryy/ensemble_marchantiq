@@ -1,0 +1,194 @@
+.categories {
+    background-color: rgba(255, 255, 255, .5);
+    padding: 25px;
+    border: 1px solid #dfdfdf;
+    margin-right: 15px;
+    border: 1px solid #c9a86a;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+}
+
+
+
+.categories h2 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 15px;
+    padding: 7px;
+    font-family: Georgia, "Times New Roman", serif;
+    text-transform: uppercase;
+    color: #a9494b;
+    position: relative;
+}
+
+/* .categories h2::before {
+    content: "";
+    background-image: url("../../pictures/decoration/fioriture_2.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 25%;
+    width: 100%;
+    height: 54px;
+    display: block;
+    top: -14px;
+    left: -92px;
+    position: absolute;
+} */
+
+.categories h2::after {
+    content: "";
+    background-image: url("../../pictures/decoration/fioriture.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100%;
+
+    width: 100%;
+    height: 18px;
+    display: block;
+}
+
+.categories h2::first-letter {
+    font-size: 35px;
+}
+
+.categories ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.categories a {
+    display: block;
+    margin: 15px 0;
+    text-decoration: none;
+    color: inherit;
+}
+
+.categories li {
+    display: flex;
+    align-items: center;
+    width: 226px;
+    font-weight: 400;
+    border-bottom: 1px solid #dfdfdf;
+    font-size: 19px;
+    color: rgb(51, 51, 51);
+    padding: 5px;
+    position: relative;
+}
+
+.categories li:hover {
+    cursor: pointer;
+    background-color: #fff3de;
+}
+
+.categoryActive li {
+    background-color: #fdd99e;
+}
+
+.categories li p {
+    transition-duration: .4s;
+}
+
+.categories li {
+    position: relative;
+}
+
+.categories li i {
+    color: #c9a86a;
+    right: 15px;
+    font-size: 16px;
+    position: absolute;
+
+}
+
+.categories li:hover p {
+    transform: translateX(10px);
+}
+
+/* Blasons */
+.categories li img {
+    width: 30px;
+    height: auto;
+    object-fit: contain;
+    margin-right: 15px;
+    padding: 2px;
+    transition-duration: .4s;
+}
+
+.categories li:hover img {
+    transform: translateX(-10px) scale(1.2);
+}
+
+/* Horloge sous les catégories */
+.categories__origin .horloge {
+    display: block;
+    width: 273px;
+    height: auto;
+    object-fit: contain;
+    transition-duration: .4s;
+}
+
+.categories.open {
+    transform: translateX(0);
+    right: 0;
+    left: 0;
+}
+
+.categories__miniMenu {
+    display: none;
+}
+
+/* 4654654 */
+@media (max-width: 900px) {
+    .categories__miniMenu {
+        display: block;
+    }
+
+    .categories__origin {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 0;
+        height: 0;
+
+        z-index: 1000;
+    }
+
+    .categories__origin .horloge {
+        display: none;
+    }
+
+    .categories {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: 300px;
+        max-width: 100vw;
+
+        height: 100vh;
+
+        margin: 0;
+        box-sizing: border-box;
+
+        transform: translateX(-100%);
+        transition: transform .3s ease;
+
+        overflow-y: auto;
+        z-index: 1001;
+    }
+
+    .categories.open {
+        transform: translateX(0);
+
+        left: 0;
+        right: auto;
+    }
+
+    .categories li {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

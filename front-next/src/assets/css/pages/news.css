@@ -1,0 +1,497 @@
+.newsCorner .displayNews {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+.displayNews__container {
+    width: 200px;
+    margin: 15px 15px 25px 0px;
+    position: relative;
+    cursor: pointer;
+}
+
+.displayNews__container__img img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border: 1px solid black;
+}
+
+.displayNews__container__text {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    bottom: 3px;
+    background-color: rgba(0, 0, 0, 0.4);
+    width: 100%;
+    color: white;
+}
+
+.displayNews__container__text p {
+    overflow: hidden;
+    overflow-wrap: anywhere;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    padding: 0px 5px;
+}
+
+.displayNews__container__text a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/*-------- focus news  --------*/
+.newsFocus img {
+    cursor: pointer;
+}
+
+.newsFocus img:hover {
+    filter: brightness(0.9);
+}
+
+.actuality__news {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.actuality__news img {
+    width: 100%;
+    height: 462px;
+    object-fit: cover;
+}
+
+.actuality__news--title {
+    font-size: 25px;
+    border-radius: 5px;
+    color: black;
+    padding: 22px 15px 27px 15px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.9);
+    z-index: 999;
+    overflow: hidden;
+    word-break: break-all;
+    font-family: Georgia, Times New Roman, serif;
+    text-transform: uppercase;
+}
+
+.news-description::first-letter {
+    text-transform: uppercase;
+}
+
+.thread-description::first-letter {
+    text-transform: uppercase;
+}
+
+.actuality__threads__thread__img__imgETlegend p::first-letter {
+    text-transform: uppercase;
+}
+
+
+.news-description {
+    font-weight: 500;
+    text-align: center;
+    color: rgb(54, 54, 54);
+    width: 100%;
+    margin: auto;
+    border-bottom: 1px solid rgba(0, 0, 0, .3);
+    padding: 34px;
+    word-break: break-all;
+    color: #a58934;
+}
+
+
+.btn-deleteNews {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+
+.btn-updateNews {
+    position: absolute;
+    top: 0px;
+    right: 155px;
+}
+
+.displayNews__container__text .btn {
+    margin: 10px;
+}
+
+.actuality__threads__thread .btn {
+    margin: 5px;
+}
+
+/*---- threads ----*/
+.btn-createThread {
+    margin: 15px;
+}
+
+.actuality__threads {
+    display: flex;
+    flex-direction: column;
+}
+
+.actuality__threads__thread {
+    margin: 15px;
+}
+
+.actuality__threads__thread__img {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    margin: 23px 0px;
+}
+
+.actuality__threads__thread img {
+    width: 200px;
+    height: 200px;
+    object-fit: fill;
+}
+
+body .soloImgThread {
+    width: 100%;
+    height: 331px;
+}
+
+.actuality__threads__thread__img p {
+    font-weight: 400;
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.5);
+    font-family: initial;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.thread-soustitre {
+    color: rgb(42, 28, 59);
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.thread-description {
+    color: rgb(42, 48, 67);
+    margin-top: 7px;
+}
+
+.actuality__threads__thread__img__imgETlegend {
+    width: 200px;
+}
+
+.soloImgThread {
+    height: "437px";
+    width: "100%";
+}
+
+.newsFocus img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+.adminNewsDetailActions,
+.adminThreadActions,
+.adminThreadImageActions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+.adminNewsDetailActions .btn,
+.adminThreadActions .btn,
+.adminThreadImageActions .btn {
+    border: none;
+    padding: 9px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.adminNewsDetailActions {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, .15);
+}
+
+.adminThreadActions__buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.adminThreadActions .createForm,
+.adminThreadImageActions .createForm {
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, .55);
+    border: 1px solid rgba(0, 0, 0, .12);
+}
+
+.adminThreadActions .createForm div,
+.adminThreadImageActions .createForm div {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.adminThreadActions input,
+.adminThreadActions textarea,
+.adminThreadImageActions input {
+    padding: 8px;
+    margin-top: 5px;
+}
+
+.adminThreadActions textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* =========================
+   ADMIN ACTUALITÉ
+========================= */
+
+.adminNewsDetailActions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 18px 0 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, .15);
+}
+
+/* =========================
+   CHAPITRES
+========================= */
+
+.actuality__threads__thread {
+    margin-top: 25px;
+    padding: 18px 0;
+    border-top: 1px solid rgba(0, 0, 0, .15);
+}
+
+.thread-soustitre {
+    margin: 0 0 10px;
+}
+
+.thread-description {
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.adminThreadActions {
+    margin: 12px 0 20px;
+}
+
+.adminThreadActions__buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   IMAGES DES CHAPITRES
+========================= */
+
+.actuality__threads__thread__img {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.actuality__threads__thread__img__imgETlegend {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 190px;
+}
+
+.actuality__threads__thread__img__imgETlegend>img {
+    display: block;
+    width: 190px;
+    height: 190px;
+    object-fit: contain;
+}
+
+.actuality__threads__thread__img__imgETlegend>p {
+    width: 100%;
+    margin: 7px 0;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* =========================
+   ACTIONS IMAGES
+========================= */
+
+.adminThreadImageActions {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+/* =========================
+   FORMULAIRES ADMIN
+========================= */
+
+.adminThreadActions .createForm,
+.adminThreadImageActions .createForm {
+    width: auto;
+    max-width: 500px;
+    margin: 15px 0;
+    padding: 15px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, .55);
+    border: 1px solid rgba(0, 0, 0, .15);
+}
+
+.adminThreadActions .createForm>div,
+.adminThreadImageActions .createForm>div {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.adminThreadActions .createForm input,
+.adminThreadActions .createForm textarea,
+.adminThreadImageActions .createForm input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+}
+
+.adminThreadActions .createForm textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media screen and (max-width: 600px) {
+    .actuality__threads__thread__img {
+        gap: 15px;
+    }
+
+    .actuality__threads__thread__img__imgETlegend {
+        width: 140px;
+    }
+
+    .actuality__threads__thread__img__imgETlegend>img {
+        width: 140px;
+        height: 140px;
+    }
+
+    .adminThreadActions .createForm,
+    .adminThreadImageActions .createForm {
+        max-width: 100%;
+    }
+}
+
+/* IMAGES DES CHAPITRES */
+
+.actuality__threads__thread__img {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 35px;
+    margin-top: 20px;
+}
+
+.actuality__threads__thread__img__imgETlegend {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 200px;
+}
+
+.actuality__threads__thread__img__imgETlegend>img {
+    display: block;
+    width: 200px;
+    height: 180px;
+    object-fit: contain;
+}
+
+.actuality__threads__thread__img__imgETlegend>p {
+    margin: 7px 0;
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+}
+
+
+/* ACTIONS IMAGE */
+
+.adminThreadImageActions {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    width: 200px;
+    margin-top: 5px;
+}
+
+.adminThreadImageActions>.btn {
+    width: auto;
+}
+
+
+/* FORMULAIRE MODIFICATION IMAGE */
+
+.adminThreadImageActions .createForm {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    margin: 10px 0 0;
+    padding: 10px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, .55);
+    border: 1px solid rgba(0, 0, 0, .15);
+}
+
+.adminThreadImageActions .createForm>div {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.adminThreadImageActions .createForm label {
+    margin-bottom: 5px;
+}
+
+.adminThreadImageActions .createForm input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 6px;
+    font-size: 12px;
+}
+
+.adminThreadImageActions .createForm input[type="file"] {
+    padding: 4px;
+    overflow: hidden;
+}
+
+.adminThreadImageActions .createForm input[type="file"]::file-selector-button {
+    margin-right: 5px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.adminThreadImageActions .createForm .btn {
+    width: 100%;
+    margin-top: 5px;
+}
