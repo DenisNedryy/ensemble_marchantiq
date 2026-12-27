@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getArticleHref } from "../../utils/articleUrls.js";
 
 import {
     getNews,
@@ -100,7 +101,7 @@ export default async function NewsPage({
 
                                             <Link
                                                 href={
-                                                    `/news/news-details/${article.uuid}`
+                                                    getArticleHref(article)
                                                 }
                                             >
                                                 <button

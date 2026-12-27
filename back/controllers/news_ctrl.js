@@ -2,6 +2,7 @@ const pool = require("../connection/sqlConnection");
 const { v4: uuidv4 } = require("uuid");
 const fs = require("fs").promises;
 const path = require("path");
+const createSlug = require("../utils/createSlug");
 
 const NEWS_UPLOAD_DIR = path.join(
     __dirname,
@@ -209,6 +210,43 @@ exports.getOneNews = async (req, res) => {
 
 
 // =========================
+// GET NEWS BY SLUG
+// =========================
+
+exports.getNewsBySlug = async (req, res) => {
+    try {
+        const { slug } = req.params;
+
+        const [preNews] = await pool.execute(
+            `SELECT *
+            FROM news
+            WHERE slug = ?`,
+            [slug]
+        );
+
+        if (!preNews.length) {
+            return res.status(404).json({
+                error: "Actualité introuvable"
+            });
+        }
+
+        const news = await attachThreadsAndImages(preNews);
+
+        return res.status(200).json({
+            oneNews: news[0]
+        });
+
+    } catch (err) {
+        console.error("GET NEWS BY SLUG ERROR :", err);
+
+        return res.status(500).json({
+            error: err.message || "Erreur lors de la récupération de l'actualité"
+        });
+    }
+};
+
+
+// =========================
 // CREATE NEWS
 // =========================
 
@@ -248,19 +286,22 @@ exports.createNews = async (req, res) => {
         }
 
         const uuid = uuidv4();
+        const slug = createSlug(titre, uuid);
 
         await pool.execute(
             `INSERT INTO news (
                 uuid,
                 titre,
+                slug,
                 category,
                 description,
                 img_url
             )
-            VALUES (?, ?, ?, ?, ?)`,
+            VALUES (?, ?, ?, ?, ?, ?)`,
             [
                 uuid,
                 titre,
+                slug,
                 category,
                 description,
                 fileName
@@ -269,7 +310,8 @@ exports.createNews = async (req, res) => {
 
         return res.status(201).json({
             msg: "Actualité créée",
-            uuid
+            uuid,
+            slug
         });
 
     } catch (err) {
@@ -321,6 +363,7 @@ exports.updateNews = async (req, res) => {
 
         const currentNews = news[0];
 
+        // Le slug est conservé même si le titre de l’article change.
         const titre = req.body.titre?.trim();
         const category = req.body.category?.trim();
         const description = req.body.description?.trim();
@@ -388,7 +431,9 @@ exports.updateNews = async (req, res) => {
         }
 
         return res.status(200).json({
-            msg: "Actualité modifiée"
+            msg: "Actualité modifiée",
+            uuid,
+            slug: currentNews.slug
         });
 
     } catch (err) {

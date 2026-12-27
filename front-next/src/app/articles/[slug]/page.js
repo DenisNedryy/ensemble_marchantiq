@@ -1,16 +1,17 @@
 import { notFound } from "next/navigation";
 
-import { getOneNews } from "../../../../services/news.js";
+import { getNewsBySlug } from "../../../services/news.js";
+import { getArticleHref } from "../../../utils/articleUrls.js";
 
-import { AddThreadForm } from "../../../../components/admin/AddThreadForm.jsx";
-import { AdminNewsDetailActions } from "../../../../components/admin/AdminNewsDetailActions.jsx";
-import { AdminThreadActions } from "../../../../components/admin/AdminThreadActions.jsx";
-import { AdminThreadImageActions } from "../../../../components/admin/AdminThreadImageActions.jsx";
+import { AddThreadForm } from "../../../components/admin/AddThreadForm.jsx";
+import { AdminNewsDetailActions } from "../../../components/admin/AdminNewsDetailActions.jsx";
+import { AdminThreadActions } from "../../../components/admin/AdminThreadActions.jsx";
+import { AdminThreadImageActions } from "../../../components/admin/AdminThreadImageActions.jsx";
 
 export async function generateMetadata({ params }) {
-    const { uuid } = await params;
+    const { slug } = await params;
 
-    const response = await getOneNews(uuid);
+    const response = await getNewsBySlug(slug);
     const news = response?.oneNews;
 
     if (!news) {
@@ -32,7 +33,8 @@ export async function generateMetadata({ params }) {
         : `Découvrez ${news.titre} sur Marchantiq.`;
 
     const HOST = process.env.NEXT_PUBLIC_API_HOST;
-    const SITE_URL = process.env.SITE_URL;
+    const SITE_URL = process.env.SITE_URL?.replace(/\/$/, "");
+    const canonical = SITE_URL ? `${SITE_URL}${getArticleHref(news)}` : undefined;
 
     const image = news.img_url
         ? `${HOST}/api/images/news/${news.img_url}`
@@ -42,19 +44,13 @@ export async function generateMetadata({ params }) {
         title: `${news.titre} | Marchantiq`,
         description,
 
-        alternates: SITE_URL
-            ? {
-                canonical: `${SITE_URL}/news/news-details/${uuid}`
-            }
-            : undefined,
+        alternates: canonical ? { canonical } : undefined,
 
         openGraph: {
             title: `${news.titre} | Marchantiq`,
             description,
             type: "article",
-            url: SITE_URL
-                ? `${SITE_URL}/news/news-details/${uuid}`
-                : undefined,
+            url: canonical,
             images: image
                 ? [
                     {
@@ -68,9 +64,9 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function NewsDetailsPage({ params }) {
-    const { uuid } = await params;
+    const { slug } = await params;
 
-    const response = await getOneNews(uuid);
+    const response = await getNewsBySlug(slug);
     const news = response?.oneNews;
 
     if (!news) {

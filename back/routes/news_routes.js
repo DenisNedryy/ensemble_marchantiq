@@ -6,6 +6,7 @@ const { uploadNews } = require("../middlewares/multer-config");
 
 router.get("/", newsCtrl.getNews);
 router.get("/byCategory/:category", newsCtrl.getNewsByCategory);
+router.get("/bySlug/:slug", newsCtrl.getNewsBySlug);
 router.get("/:uuid", newsCtrl.getOneNews);
 router.post("/", auth, uploadNews, newsCtrl.createNews);
 router.put("/:uuid", auth, uploadNews, newsCtrl.updateNews);

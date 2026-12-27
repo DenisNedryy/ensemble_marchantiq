@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { createNews } from "../../services/news";
+import { getArticleHref } from "../../utils/articleUrls.js";
 import { isUserConnected } from "../../services/users";
 
 export function AddNewsForm() {
@@ -49,9 +50,7 @@ export function AddNewsForm() {
             return;
         }
 
-        const uuid = response.data.uuid;
-
-        router.push(`/news/news-details/${uuid}`);
+        router.push(getArticleHref(response.data));
         router.refresh();
     }
 

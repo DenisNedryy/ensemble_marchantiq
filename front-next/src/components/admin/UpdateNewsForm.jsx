@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { updateNews } from "../../services/news.js";
+import { getArticleHref } from "../../utils/articleUrls.js";
 import { useAuth } from "../../contexts/AuthContext.jsx";
 
 export function UpdateNewsForm({ news }) {
@@ -69,9 +70,7 @@ export function UpdateNewsForm({ news }) {
             return;
         }
 
-        router.push(
-            `/news/news-details/${news.uuid}`
-        );
+        router.push(getArticleHref({ ...news, ...response.data }));
 
         router.refresh();
     }

@@ -1,3 +1,4 @@
+import { getArticleHref } from "../../utils/articleUrls.js";
 import Link from "next/link";
 
 export function ShowCase_articles({ news }) {
@@ -20,7 +21,7 @@ export function ShowCase_articles({ news }) {
                         alt={news.titre || "Actualité Marchantiq"}
                     />
 
-                    <Link href={`/news/news-details/${news.uuid}`}>
+                    <Link href={getArticleHref(news)}>
                         <button className="btn jump">Visiter</button>
                     </Link>
 

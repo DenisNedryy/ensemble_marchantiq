@@ -1,5 +1,6 @@
 import { getItems } from "../services/items.js";
 import { getNews } from "../services/news.js";
+import { getArticleHref } from "../utils/articleUrls.js";
 
 const CATEGORY_TO_URL = {
     mobilier: "mobilier",
@@ -110,10 +111,10 @@ export default async function sitemap() {
      * Actualités
      */
     const newsPages = news
-        .filter(article => article.uuid)
+        .filter(article => article.slug)
         .map(article => ({
             url:
-                `${SITE_URL}/news/news-details/${article.uuid}`,
+                `${SITE_URL}${getArticleHref(article)}`,
             changeFrequency: "monthly",
             priority: 0.8
         }));

@@ -34,22 +34,35 @@ export async function getNewsByCategory(category) {
     }
 }
 
-export async function getOneNews(uuid) {
+async function fetchOneNews(path) {
+    const response = await fetch(`${API_HOST}/api/news/${path}`, {
+        cache: "no-store"
+    });
+
+    if (response.status === 404) {
+        return { oneNews: null };
+    }
+
+    if (!response.ok) {
+        throw new Error(`Erreur API actualités : ${response.status}`);
+    }
+
+    return response.json();
+}
+
+export async function getOneNews(uuid, { strict = false } = {}) {
     try {
-        const response = await fetch(
-            `${API_HOST}/api/news/${encodeURIComponent(uuid)}`,
-            {
-                cache: "no-store"
-            }
-        );
-
-        if (!response.ok) return { oneNews: null };
-
-        return response.json();
+        return await fetchOneNews(encodeURIComponent(uuid));
     } catch (error) {
+        if (strict) throw error;
+
         console.error("Erreur récupération news :", error);
         return { oneNews: null };
     }
+}
+
+export async function getNewsBySlug(slug) {
+    return fetchOneNews(`bySlug/${encodeURIComponent(slug)}`);
 }
 
 export async function createNews(formData) {
