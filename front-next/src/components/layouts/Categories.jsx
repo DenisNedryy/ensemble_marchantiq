@@ -16,7 +16,7 @@ import blason_6 from "../../assets/pictures/icon/blasons/blason_6.png";
 import blason_7 from "../../assets/pictures/icon/blasons/blason_7.png";
 import blason_8 from "../../assets/pictures/icon/blasons/blason_8.png";
 
-import etendard_button from "../../assets/pictures/photos/etendard_button.png";
+import etendard_button from "../../assets/pictures/photos/blason_categories_2.png";
 
 const categories = [
     {
@@ -62,65 +62,68 @@ const categories = [
 ];
 
 export function Categories() {
-    const [isMobileCategories, setIsMobileCategories] = useState(true);
+    const [isOpen, setIsOpen] = useState(false);
     const pathname = usePathname();
 
     function toggleCategoriesMini() {
-        setIsMobileCategories(prev => !prev);
+        setIsOpen(prev => !prev);
     }
 
     function isActiveCategory(href) {
-        return pathname === href || pathname.startsWith(`${href}/`);
+        return pathname === href ||
+            pathname.startsWith(`${href}/`);
     }
 
     return (
         <>
-            <div
+            <button
+                type="button"
                 className="categories__miniMenu"
                 onClick={toggleCategoriesMini}
+                aria-label={
+                    isOpen
+                        ? "Fermer les catégories"
+                        : "Afficher les catégories"
+                }
+                aria-expanded={isOpen}
+                aria-controls="categories-menu"
             >
                 <Image
                     src={etendard_button}
-                    alt="Afficher les catégories"
+                    alt=""
+                    className="categories-banner"
                 />
-
-                <p>C</p>
-            </div>
+            </button>
 
             <div className="categories__origin">
                 <div
-                    className={`categories${
-                        !isMobileCategories
-                            ? " open"
-                            : ""
-                    }`}
+                    id="categories-menu"
+                    className={`categories${isOpen ? " open" : ""}`}
                 >
-                    <h2>Categories</h2>
+                    <h2>Catégories</h2>
 
                     <ul>
                         {categories.map(category => (
-                            <Link
-                                key={category.href}
-                                href={category.href}
-                                onClick={toggleCategoriesMini}
-                                className={
-                                    isActiveCategory(category.href)
-                                        ? "categoryActive"
-                                        : ""
-                                }
-                            >
-                                <li>
+                            <li key={category.href}>
+                                <Link
+                                    href={category.href}
+                                    onClick={() => setIsOpen(false)}
+                                    className={
+                                        isActiveCategory(category.href)
+                                            ? "categoryActive"
+                                            : ""
+                                    }
+                                >
                                     <Image
                                         src={category.image}
                                         alt=""
                                     />
 
-                                    <p>
-                                        {category.name}
-                                    </p>
-                                    <i className="fa-solid fa-angle-right carretCategory"/>
-                                </li>
-                            </Link>
+                                    <p>{category.name}</p>
+
+                                    <i className="fa-solid fa-angle-right carretCategory" />
+                                </Link>
+                            </li>
                         ))}
                     </ul>
                 </div>

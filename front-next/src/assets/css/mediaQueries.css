@@ -230,7 +230,7 @@ body:has(.header__menu--fixed) .monElement {
         position: fixed;
         top: 0px;
         z-index: 99999999999;
-        right: 5px;
+        right: 12px;
         font-weight: 600;
         color: black;
         height: 100px;

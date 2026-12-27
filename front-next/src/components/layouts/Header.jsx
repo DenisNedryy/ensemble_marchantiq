@@ -9,6 +9,9 @@ import empire from "../../assets/pictures/icon/blasons/empire.png";
 import fr from "../../assets/pictures/icon/blasons/fr.png";
 import drapeau from "../../assets/pictures/icon/blasons/drapeau.png";
 import fioriture_1 from "../../assets/pictures/decoration/fioriture.png";
+import menu from "../../assets/pictures/menu_mobile_icons/menu.png"
+import deco from "../../assets/pictures/menu_mobile_icons/deco.png"
+import recherche from "../../assets/pictures/menu_mobile_icons/recherche.png"
 
 import { SearchBarHeader } from "../forms/SearchBarHeader.jsx";
 import { useAuth } from "../../contexts/AuthContext.jsx";
@@ -288,10 +291,9 @@ export function Header() {
             <div
                 ref={menuRef}
                 className={
-                    `header__menu${
-                        isMenuFixed
-                            ? " header__menu--fixed"
-                            : ""
+                    `header__menu${isMenuFixed
+                        ? " header__menu--fixed"
+                        : ""
                     }`
                 }
             >
@@ -302,16 +304,18 @@ export function Header() {
 
                     {isMobileMenu ? (
 
-                        <i
-                            className="fa-solid fa-bars"
-                            onClick={togglePageMini}
+                        <Image
+                            src={menu}
+                            alt="Ouvrir le menu"
+                            loading="eager"
                         />
 
                     ) : (
 
-                        <i
-                            className="fa-solid fa-xmark"
-                            onClick={togglePageMini}
+                        <Image
+                            src={menu}
+                            alt="Ouvrir le menu"
+                            loading="eager"
                         />
 
                     )}
@@ -319,10 +323,9 @@ export function Header() {
 
                     <div
                         className={
-                            `header__menu__pagesMini__menu${
-                                !isMobileMenu
-                                    ? " open"
-                                    : ""
+                            `header__menu__pagesMini__menu${!isMobileMenu
+                                ? " open"
+                                : ""
                             }`
                         }
                     >
@@ -570,9 +573,13 @@ export function Header() {
 
                         {state.isConnected && (
 
-                            <i
+
+                            <Image
+                                src={deco}
                                 className="fa-solid fa-right-from-bracket disconnectAuth"
                                 onClick={handleDisconnect}
+                                alt="Ouvrir le menu"
+                                loading="eager"
                             />
 
                         )}
@@ -588,29 +595,13 @@ export function Header() {
                         aria-label="Rechercher"
                     >
 
-                        <svg
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                        >
-
-                            <path
-                                d="
-                                    M11 4
-                                    a7 7 0 1 0 4.9 12
-                                    l4.55 4.55
-                                    1.4-1.4
-                                    -4.55-4.55
-                                    A7 7 0 0 0 11 4
-                                    Z
-
-                                    M11 6
-                                    a5 5 0 1 1 0 10
-                                    a5 5 0 0 1 0-10
-                                    Z
-                                "
+                    <Image
+                                src={recherche}
+                                className="fa-solid fa-right-from-bracket disconnectAuth"
+                                onClick={handleDisconnect}
+                                alt="Ouvrir la barre de recherche"
+                                loading="eager"
                             />
-
-                        </svg>
 
                     </button>
 
