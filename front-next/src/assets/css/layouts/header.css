@@ -183,7 +183,6 @@ body .header__logo .fioriture1 {
 /*--------- FORM searchBar ---------*/
 
 .header__searchBar {
-    background: linear-gradient(275deg, #d6c7a3 20%, #a68f6b 85%);
     padding: 15px;
     position: absolute;
     top: 118px;
@@ -195,35 +194,49 @@ body .header__logo .fioriture1 {
     border: 1px solid rgb(220, 220, 220);
     width: 100%;
     margin: auto;
+    border-bottom: 1px solid #c9a86a;
+    background-color: #fcf6ec;
 }
 
 .header__searchBar input {
     outline: none;
-    height: 70px;
+    height: 41px;
     width: 100%;
     padding-left: 25px;
     border: 1px solid rgba(0, 0, 0, 0.1);
     border-top-left-radius: 5px;
     border-bottom-left-radius: 5px;
     font-size: 16px;
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
 }
 
 .header__searchBar form {
     display: flex;
     align-items: center;
     width: 60%;
-    margin: auto;
 }
 
 .header__searchBar form button {
-    height: 70px;
+    height: 41px;
     width: 79px;
+    margin: 19px 0px;
     font-size: 21px;
     color: rgba(0, 0, 0, 0.8);
     cursor: pointer;
     border: 1px solid rgba(0, 0, 0, 0.1);
     border-top-right-radius: 5px;
     border-bottom-right-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    background-color: #991b1b;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color .2s;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
 }
 
 /*---------- Header mini ----------*/
@@ -494,4 +507,16 @@ body .header__menu__pagesMini__menu li {
         pointer-events: auto;
         visibility: visible;
     }
+}
+
+.header__searchBar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header__searchBar__flag {
+    width: 50px;
+    height: 50px;
+    margin: 0px 15px;
 }

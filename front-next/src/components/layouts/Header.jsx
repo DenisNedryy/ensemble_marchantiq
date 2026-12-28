@@ -10,6 +10,9 @@ import fr from "../../assets/pictures/icon/blasons/fr.png";
 import drapeau from "../../assets/pictures/icon/blasons/drapeau.png";
 import fioriture_1 from "../../assets/pictures/decoration/fioriture.png";
 
+import flag_left from "../../assets/pictures/icon/flags/flag_left.png";
+import flag_right from "../../assets/pictures/icon/flags/flag_right.png";
+
 import menu from "../../assets/pictures/menu_mobile_icons/menu.png";
 import deco from "../../assets/pictures/menu_mobile_icons/deco.png";
 import recherche from "../../assets/pictures/menu_mobile_icons/recherche.png";
@@ -290,10 +293,12 @@ export function Header() {
                 className="header__searchBar"
                 ref={searchBarMenuRef}
             >
+                <Image src={flag_left} alt="drapeau_1" loading="eager" className="header__searchBar__flag flag1" />
                 <SearchBarHeader
                     onUpdate={setSearchBarContent}
                     closeSearchBarMenu={displaySearchBarMenu}
                 />
+                <Image src={flag_right} alt="drapeau_2" loading="eager" className="header__searchBar__flag flag2" />
             </div>
         </header>
     );
