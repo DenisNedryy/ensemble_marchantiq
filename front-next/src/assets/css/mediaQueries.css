@@ -177,7 +177,7 @@ body:has(.header__menu--fixed) .monElement {
 
     .header__searchBar {
   z-index: 4;
-  background-color: #fcf6ec;
+  background-color: #fbf8f3;
   border: 1px solid #dcdcdc;
     border-bottom-color: rgb(220, 220, 220);
   border-bottom-color: #c9a86a;

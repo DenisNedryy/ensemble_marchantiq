@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getArticleHref } from "../../utils/articleUrls.js";
+import { ImageLightbox } from "../../components/ImageLightbox.jsx";
 
 import {
     getNews,
@@ -10,7 +11,7 @@ import { NewsCategoryForm } from "../../components/forms/NewsCategoryForm.jsx";
 import { AdminNewsActions } from "../../components/admin/AdminNewsActions.jsx";
 
 export const metadata = {
-    title: "Le coin des collectionneurs | Marchantiq",
+    title: "les carnets du collectionneur | Marchantiq",
     description:
         "Actualités, histoires et découvertes autour des antiquités et objets de collection."
 };
@@ -55,7 +56,7 @@ export default async function NewsPage({
         <div className="newsCorner">
             <div className="box">
                 <h1>
-                    Le coin des collectionneurs
+                    les carnets du collectionneur
                 </h1>
 
                 <AdminNewsActions />
@@ -77,14 +78,14 @@ export default async function NewsPage({
                                     >
                                         <div className="displayNews__container__img">
                                             {article.img_url && (
-                                                <img
-                                                    src={
-                                                        `${HOST}/api/images/news/${article.img_url}`
-                                                    }
-                                                    alt={
-                                                        article.titre
-                                                    }
-                                                />
+                                                <div className="displayNews__container__img">
+                                                    {article.img_url && (
+                                                        <ImageLightbox
+                                                            src={`${HOST}/api/images/news/${article.img_url}`}
+                                                            alt={article.titre}
+                                                        />
+                                                    )}
+                                                </div>
                                             )}
                                         </div>
 

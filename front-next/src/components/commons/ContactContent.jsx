@@ -81,7 +81,10 @@ export function ContactContent({ uuid = null }) {
                         Adresse email Marchantiq : march.jf@orange.fr
                     </p>
                 </div>
-
+<div>
+    <p className="italic_notes">Les informations recueillies sur ce formulaire sont enregistrées par MARCHANTIQ  afin de répondre à votre demande de renseignement ou d'estimation. Elles sont conservées pendant le temps nécessaire au traitement de votre demande (et au maximum 3 ans après le dernier contact) et sont uniquement destinées à MARCHANTIQ.
+Conformément au RGPD, vous pouvez exercer votre droit d'accès, de rectification ou de suppression de vos données en nous contactant à l'adresse : march.jf@orange.fr. Pour en savoir plus, consultez notre Politique de confidentialité.</p>
+</div>
                 <ContactForm uuid={uuid} />
             </div>
         </div>

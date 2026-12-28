@@ -24,7 +24,7 @@ import { isUserConnected, disconnect } from "../../services/users.js";
 const pages = [
     { href: "/", name: "Accueil", width: "90px" },
     { href: "/presentation", name: "Présentation", width: "108px" },
-    { href: "/news", name: "Le coin des collectionneurs", width: "224px" },
+    { href: "/news", name: "les carnets du collectionneur", width: "254px" },
     { href: "/contact", name: "Contact", width: "85px" },
     { href: "/auth", name: "Auth", width: "80px" }
 ];

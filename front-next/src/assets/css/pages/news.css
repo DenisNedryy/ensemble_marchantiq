@@ -500,3 +500,39 @@ body .soloImgThread {
     width: 100%;
     margin-top: 5px;
 }
+
+.imageLightbox__thumbnail {
+    cursor: zoom-in;
+}
+
+.imageLightbox__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imageLightbox__overlay .imageLightbox__image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border: 2px solid #c9a86a;
+    box-sizing: border-box;
+}
+
+.imageLightbox__close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+}

@@ -513,6 +513,7 @@ body .header__menu__pagesMini__menu li {
     display: flex;
     justify-content: center;
     align-items: center;
+    background-color: #fbf8f3;
 }
 
 .header__searchBar__flag {
